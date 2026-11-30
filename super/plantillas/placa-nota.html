@@ -8,9 +8,15 @@ PLACA DE NOTA · 1080×1350 (para publicar en redes las notas de super1075.com)
 Diseño "Sticker": foto con corte en diagonal y título en un bloque con el estilo sticker del logo.
 
 Marcadores: {{titulo}}, {{imagen}} (URL o data URL de la imagen destacada),
-            {{categoria}} (opcional: "Música", "Rosario", "En vivo"…).
-- {{titulo}} aparece dos veces (texto visible + copia invisible para medir) y {{categoria}} dos veces
-  (texto + atributo data-cat): reemplazar todas.
+            {{categoria}} (opcional: "Música", "Rosario", "En vivo"…),
+            {{ajuste}} (opcional: "completa" o "recorte"; vacío = "completa").
+- {{titulo}} aparece dos veces (texto visible + copia invisible para medir), {{categoria}} dos veces
+  (texto + atributo data-cat) e {{imagen}} dos veces (imagen + fondo desenfocado): reemplazar todas.
+- Ajuste de la imagen:
+  · "completa" (o vacío): la imagen se ve entera (object-fit: contain), centrada en la parte de la foto que
+    siempre se ve (1080×624, arriba del corte en diagonal). El resto del marco se rellena con la misma imagen
+    ampliada, desenfocada y oscurecida. Sirve para portadas con textos, fotos verticales o de cualquier proporción.
+  · "recorte": la imagen cubre todo el marco y se recorta (comportamiento anterior).
 - Todos los marcadores tienen que recibir un valor. Sin categoría, pasar una cadena vacía (""):
   la etiqueta se oculta sola.
 - La categoría "En vivo" (o "Al aire") se pinta de naranja, como pide la guía; el resto, en azul.
@@ -59,7 +65,17 @@ Guía de marca: ../marca.md
   .foto-borde-claro { height: 836px; background: var(--hueso); clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
   .foto-borde-negro { height: 818px; background: var(--negro); clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
   .foto { height: 800px; background: var(--tinta); clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
-  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .foto img { display: block; position: absolute; object-position: center; }
+
+  /* Ajuste "completa" (por defecto): la imagen entera, centrada en la parte de la foto que siempre se ve
+     (los 624 px de arriba, antes del corte en diagonal), sobre la misma imagen ampliada, desenfocada y oscurecida */
+  .foto .foto-img { left: 0; top: 0; width: 100%; height: 78%; object-fit: contain;
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,.45)); }
+  .foto .foto-fondo { left: -80px; top: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover;
+    filter: blur(40px) brightness(.58) saturate(1.1); }
+  /* Ajuste "recorte": como antes, la imagen cubre todo el marco y se recorta */
+  .foto[data-ajuste="recorte" i] .foto-fondo { display: none; }
+  .foto[data-ajuste="recorte" i] .foto-img { width: 100%; height: 100%; object-fit: cover; filter: none; }
 
 
   /* Bloque sticker del título: relleno claro, contorno negro grueso, borde claro y sombra dura */
@@ -101,7 +117,7 @@ Guía de marca: ../marca.md
   <div class="rayos"></div>
   <div class="foto-borde-claro"></div>
   <div class="foto-borde-negro"></div>
-  <div class="foto"><img src="{{imagen}}" alt=""></div>
+  <div class="foto" data-ajuste="{{ajuste}}"><img class="foto-fondo" src="{{imagen}}" alt="" aria-hidden="true"><img class="foto-img" src="{{imagen}}" alt=""></div>
   <div class="sticker">
     <div class="categoria" data-cat="{{categoria}}">{{categoria}}</div>
     <div class="titulo fit fit-n"><div class="fit-fila"><div class="fit-hueco"><span class="fit-txt">{{titulo}}</span></div><span class="fit-medida" aria-hidden="true">{{titulo}}</span></div></div>

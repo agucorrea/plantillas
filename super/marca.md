@@ -138,7 +138,7 @@ Están en `super/plantillas/` (https://github.com/agucorrea/plantillas/tree/main
 | Pieza | Plantilla | Tamaño | Datos (* opcional) | Notas |
 |---|---|---|---|---|
 | Imagen para posteo | `anuncio.html` | 1080 × 1350 | `titulo`, `etiqueta`*, `detalle`*, `texto`*, `foto`, `foto_pos` | Eventos, sorteos y novedades |
-| Placa de nota | `placa-nota.html` | 1080 × 1350 | `titulo`, `categoria`*, `imagen` | |
+| Placa de nota | `placa-nota.html` | 1080 × 1350 | `titulo`, `categoria`*, `imagen`, `ajuste`* | `ajuste`: "completa" (por defecto, también si llega vacío) muestra la imagen entera sobre la misma imagen ampliada, desenfocada y oscurecida; "recorte" la recorta para cubrir todo el marco |
 | Placa de programa | `programa.html` | 1080 × 1350 | `nombre`, `dias`, `horario`, `conductores`, `frase`*, `foto`, `foto_pos` | |
 | Portada de reel | `portada-reel.html` | 1080 × 1920 | `titulo`, `texto`*, `etiqueta`*, `imagen`, `imagen_pos` | Todo lo importante va en la franja central de 1080 × 1440 (de y = 240 a 1680), que es lo que muestra la grilla del perfil |
 | Portada de Facebook | `portada-facebook.html` | 1640 × 624 | `titulo`, `texto`*, `etiqueta`*, `imagen`, `imagen_pos` | Todo lo importante va en el área central de 1200 × 470. Abajo a la izquierda (foto de perfil) solo hay foto |
