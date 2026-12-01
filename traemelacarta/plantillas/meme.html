@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Traeme La Carta · Meme</title>
+<!--
+MEME · 1080×1350 (publicación en tono de meme de redes, no institucional)
+Basada en placa.html: mismo tamaño, data-marco en el elemento raíz y el mismo campo de imagen.
+Fondo blanco; arriba el planteo en letra grande negra, como un posteo de X/Twitter; debajo la foto ocupa el resto;
+sobre la parte baja de la foto, el remate en mayúsculas, letra gruesa blanca con borde negro (meme clásico).
+Logo de TLC chico arriba a la derecha. Sin etiqueta, sin CTA y sin pie institucional.
+
+Marcadores: {{planteo}} (hasta 4 líneas), {{remate}} (hasta 3 líneas, se muestra en mayúsculas),
+            {{imagen}} (URL o data URL: foto o fondo generado con IA, sin textos ni logos),
+            {{imagen_pos}} (encuadre CSS: "center 30%"). Son los mismos campos de imagen que placa.html.
+- {{planteo}} y {{remate}} aparecen tres veces (texto visible, copia invisible para medir y atributo data-…):
+  reemplazar todas. Los valores van escapados para HTML (& → &amp;, < → &lt;, " → &quot;).
+- Todos los marcadores tienen que recibir un valor. Si el planteo o el remate llegan como "", se ocultan sin dejar
+  hueco (la foto crece y ocupa el lugar).
+- El elemento raíz de 1080×1350 tiene data-marco: el servidor recorta por ahí.
+- Planteo: Inter de 60 a 38 px. Remate: Plus Jakarta Sans ExtraBold de 104 a 56 px. Los dos se achican solos si son
+  largos y, como último recurso, cortan con "…". Nunca un precio. Sin JavaScript; requiere Chromium 120 o posterior.
+Guía de marca: ../marca.md
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=block">
+<style>
+  /* ─── Paleta y fuentes (traemelacarta/marca.md) ─── */
+  :root {
+    --verde: #2ecc71; --ink: #0e1f17; --negro: #0f1419;
+    --display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --texto: "Inter", system-ui, sans-serif;
+  }
+
+  /* ─── Ajuste automático de tamaño de texto (mismo mecanismo que placa.html) ─── */
+  @property --fit-w { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  @property --fit-g { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .fit { container-type: inline-size; }
+  .fit-fila { display: flex; align-items: flex-start; width: 10000px; --fit-w: 100cqi; }
+  .fit-hueco { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+  .fit-txt, .fit-medida { letter-spacing: var(--fit-ls, normal); }
+  .fit-medida { flex: none; white-space: nowrap; visibility: hidden; height: 0; overflow: hidden; font-size: var(--fit-base); }
+  .fit-txt { width: var(--fit-w); --fit-g: 100cqi; --fit-r: tan(atan2(var(--fit-w), 10000px - var(--fit-g))); }
+
+  /* ─── Base ─── */
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { width: 1080px; height: 1350px; overflow: hidden; }
+  .pieza { position: relative; overflow: hidden; width: 1080px; height: 1350px; display: flex; flex-direction: column;
+    background: #fff; color: var(--negro); font-family: var(--texto); }
+
+  /* Logo chico arriba a la derecha (nombre oscuro y mano verde, para fondo claro) */
+  .logo { position: absolute; top: 30px; right: 40px; height: 52px; aspect-ratio: 973.4 / 266.14;
+    background: url("../logos/logo-traemelacarta-horizontal.svg") no-repeat center / contain; }
+
+  /* Planteo: como el texto de un posteo de X/Twitter */
+  .planteo { flex: none; padding: 104px 48px 36px; font-weight: 500; line-height: 1.24; text-wrap: pretty;
+    --fit-base: 60px; --fit-min: 38px; --fit-lh: 1.24; --fit-h: 298px; --fit-ls: -.01em; }
+  /* pre-line: respeta los saltos de línea del planteo ("Nadie:" / "Absolutamente nadie:") */
+  .planteo .fit-txt { white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+    font-size: max(var(--fit-min), max(
+      min(var(--fit-base), var(--fit-h) / var(--fit-lh), var(--fit-base) * var(--fit-r) * .99),
+      min(var(--fit-base), var(--fit-h) / (2 * var(--fit-lh)), 2 * var(--fit-base) * var(--fit-r) / 1.2),
+      min(var(--fit-base), var(--fit-h) / (3 * var(--fit-lh)), 3 * var(--fit-base) * var(--fit-r) / 1.25),
+      min(var(--fit-base), var(--fit-h) / (4 * var(--fit-lh)), 4 * var(--fit-base) * var(--fit-r) / 1.28)
+    )); }
+  .planteo[data-planteo=""] { display: none; }
+
+  /* Foto: ocupa todo el resto */
+  .foto { flex: 1 1 0; min-height: 560px; position: relative; background: #111; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pieza:has(.planteo[data-planteo=""]) .foto { margin-top: 112px; }
+
+  /* Remate: mayúsculas, letra gruesa blanca con borde negro, abajo de la foto */
+  .remate { position: absolute; left: 40px; right: 40px; bottom: 44px; text-align: center; text-transform: uppercase;
+    font-family: var(--display); font-weight: 800; color: #fff; line-height: 1.02; text-wrap: balance;
+    --fit-base: 104px; --fit-min: 56px; --fit-lh: 1.02; --fit-h: 320px; --fit-ls: -.005em; }
+  .remate .fit-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+    padding: .06em .08em .1em; margin: -.06em -.08em -.1em;
+    /* Borde negro alrededor de cada letra (16 sombras en círculo) y una sombra suave para separarlo de la foto.
+       Va acá y no en .remate para que "em" se mida con el tamaño ya ajustado del texto. */
+    text-shadow:
+      .055em 0 #000, -.055em 0 #000, 0 .055em #000, 0 -.055em #000,
+      .039em .039em #000, -.039em .039em #000, .039em -.039em #000, -.039em -.039em #000,
+      .051em .021em #000, -.051em .021em #000, .051em -.021em #000, -.051em -.021em #000,
+      .021em .051em #000, -.021em .051em #000, .021em -.051em #000, -.021em -.051em #000,
+      0 .07em .14em rgba(0,0,0,.5);
+    font-size: max(var(--fit-min), max(
+      min(var(--fit-base), var(--fit-h) / var(--fit-lh), var(--fit-base) * var(--fit-r) * .97),
+      min(var(--fit-base), var(--fit-h) / (2 * var(--fit-lh)), 2 * var(--fit-base) * var(--fit-r) / 1.3),
+      min(var(--fit-base), var(--fit-h) / (3 * var(--fit-lh)), 3 * var(--fit-base) * var(--fit-r) / 1.4)
+    )); }
+  .remate[data-remate=""] { display: none; }
+</style>
+</head>
+<body>
+<div class="pieza" data-marco>
+  <div class="logo" role="img" aria-label="Traeme La Carta"></div>
+  <div class="planteo fit" data-planteo="{{planteo}}"><div class="fit-fila"><div class="fit-hueco"><span class="fit-txt">{{planteo}}</span></div><span class="fit-medida" aria-hidden="true">{{planteo}}</span></div></div>
+  <div class="foto">
+    <img src="{{imagen}}" alt="" style="object-position: {{imagen_pos}}">
+    <div class="remate fit" data-remate="{{remate}}"><div class="fit-fila"><div class="fit-hueco"><span class="fit-txt">{{remate}}</span></div><span class="fit-medida" aria-hidden="true">{{remate}}</span></div></div>
+  </div>
+</div>
+</body>
+</html>
