@@ -10,16 +10,24 @@ Fondo blanco; arriba el planteo en letra grande negra, como un posteo de X/Twitt
 sobre la parte baja de la foto, el remate en mayúsculas, letra gruesa blanca con borde negro (meme clásico).
 Logo de TLC chico arriba a la derecha. Sin etiqueta, sin CTA y sin pie institucional.
 
-Marcadores: {{planteo}} (hasta 4 líneas), {{remate}} (hasta 3 líneas, se muestra en mayúsculas),
+Marcadores: {{planteo}}, {{remate}} (se muestra en mayúsculas),
             {{imagen}} (URL o data URL: foto o fondo generado con IA, sin textos ni logos),
             {{imagen_pos}} (encuadre CSS: "center 30%"). Son los mismos campos de imagen que placa.html.
-- {{planteo}} y {{remate}} aparecen tres veces (texto visible, copia invisible para medir y atributo data-…):
-  reemplazar todas. Los valores van escapados para HTML (& → &amp;, < → &lt;, " → &quot;).
+- {{planteo}} y {{remate}} aparecen dos veces (texto visible y atributo data-…): reemplazar todas.
+  Los valores van escapados para HTML (& → &amp;, < → &lt;, " → &quot;).
 - Todos los marcadores tienen que recibir un valor. Si el planteo o el remate llegan como "", se ocultan sin dejar
   hueco (la foto crece y ocupa el lugar).
 - El elemento raíz de 1080×1350 tiene data-marco: el servidor recorta por ahí.
-- Planteo: Inter de 60 a 38 px. Remate: Plus Jakarta Sans ExtraBold de 104 a 56 px. Los dos se achican solos si son
-  largos y, como último recurso, cortan con "…". Nunca un precio. Sin JavaScript; requiere Chromium 120 o posterior.
+- Los textos NUNCA se recortan (sin line-clamp, sin overflow hidden, sin "…"). Un script achica la letra hasta que
+  el texto entra completo en su zona:
+  · Planteo: Inter, de 60 px para abajo, hasta que entra en la franja blanca (298 px de alto de texto, entre el
+    logo y la foto). Respeta los saltos de línea.
+  · Remate: Plus Jakarta Sans ExtraBold, de 104 px a 40 px como mínimo, hasta que entra en 4 líneas y en la mitad
+    de abajo de la foto. Si un remate muy largo no entra ni a 40 px, se queda en 40 px y suma líneas hacia arriba:
+    nunca se corta.
+- El script corre cuando terminan de cargar las fuentes (document.fonts.ready) y al terminar marca el elemento <html>
+  con data-listo. Para capturar: esperar document.fonts.ready (como render.js) o, mejor, el atributo data-listo.
+- Nunca un precio. Requiere JavaScript activado (Playwright, Puppeteer y Chromium lo tienen por defecto).
 Guía de marca: ../marca.md
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=block">
@@ -31,16 +39,6 @@ Guía de marca: ../marca.md
     --texto: "Inter", system-ui, sans-serif;
   }
 
-  /* ─── Ajuste automático de tamaño de texto (mismo mecanismo que placa.html) ─── */
-  @property --fit-w { syntax: '<length>'; inherits: true; initial-value: 0px; }
-  @property --fit-g { syntax: '<length>'; inherits: true; initial-value: 0px; }
-  .fit { container-type: inline-size; }
-  .fit-fila { display: flex; align-items: flex-start; width: 10000px; --fit-w: 100cqi; }
-  .fit-hueco { flex: 1 1 0; min-width: 0; container-type: inline-size; }
-  .fit-txt, .fit-medida { letter-spacing: var(--fit-ls, normal); }
-  .fit-medida { flex: none; white-space: nowrap; visibility: hidden; height: 0; overflow: hidden; font-size: var(--fit-base); }
-  .fit-txt { width: var(--fit-w); --fit-g: 100cqi; --fit-r: tan(atan2(var(--fit-w), 10000px - var(--fit-g))); }
-
   /* ─── Base ─── */
   html, body { margin: 0; padding: 0; background: #fff; }
   body { width: 1080px; height: 1350px; overflow: hidden; }
@@ -51,17 +49,10 @@ Guía de marca: ../marca.md
   .logo { position: absolute; top: 30px; right: 40px; height: 52px; aspect-ratio: 973.4 / 266.14;
     background: url("../logos/logo-traemelacarta-horizontal.svg") no-repeat center / contain; }
 
-  /* Planteo: como el texto de un posteo de X/Twitter */
-  .planteo { flex: none; padding: 104px 48px 36px; font-weight: 500; line-height: 1.24; text-wrap: pretty;
-    --fit-base: 60px; --fit-min: 38px; --fit-lh: 1.24; --fit-h: 298px; --fit-ls: -.01em; }
-  /* pre-line: respeta los saltos de línea del planteo ("Nadie:" / "Absolutamente nadie:") */
-  .planteo .fit-txt { white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
-    font-size: max(var(--fit-min), max(
-      min(var(--fit-base), var(--fit-h) / var(--fit-lh), var(--fit-base) * var(--fit-r) * .99),
-      min(var(--fit-base), var(--fit-h) / (2 * var(--fit-lh)), 2 * var(--fit-base) * var(--fit-r) / 1.2),
-      min(var(--fit-base), var(--fit-h) / (3 * var(--fit-lh)), 3 * var(--fit-base) * var(--fit-r) / 1.25),
-      min(var(--fit-base), var(--fit-h) / (4 * var(--fit-lh)), 4 * var(--fit-base) * var(--fit-r) / 1.28)
-    )); }
+  /* Planteo: como el texto de un posteo de X/Twitter. pre-line respeta los saltos de línea ("Nadie:" / "Absolutamente nadie:") */
+  .planteo { flex: none; padding: 104px 48px 36px; }
+  .planteo .txt { display: block; font-size: 60px; font-weight: 500; line-height: 1.24; letter-spacing: -.01em;
+    white-space: pre-line; text-wrap: pretty; overflow-wrap: normal; }
   .planteo[data-planteo=""] { display: none; }
 
   /* Foto: ocupa todo el resto */
@@ -69,36 +60,57 @@ Guía de marca: ../marca.md
   .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .pieza:has(.planteo[data-planteo=""]) .foto { margin-top: 112px; }
 
-  /* Remate: mayúsculas, letra gruesa blanca con borde negro, abajo de la foto */
-  .remate { position: absolute; left: 40px; right: 40px; bottom: 44px; text-align: center; text-transform: uppercase;
-    font-family: var(--display); font-weight: 800; color: #fff; line-height: 1.02; text-wrap: balance;
-    --fit-base: 104px; --fit-min: 56px; --fit-lh: 1.02; --fit-h: 320px; --fit-ls: -.005em; }
-  .remate .fit-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
-    padding: .06em .08em .1em; margin: -.06em -.08em -.1em;
+  /* Remate: mayúsculas, letra gruesa blanca con borde negro, abajo de la foto. Crece hacia arriba desde el borde de abajo */
+  .remate { position: absolute; left: 40px; right: 40px; bottom: 44px; text-align: center; }
+  .remate .txt { display: block; font-size: 104px; text-transform: uppercase; font-family: var(--display); font-weight: 800;
+    color: #fff; line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; overflow-wrap: normal;
     /* Borde negro alrededor de cada letra (16 sombras en círculo) y una sombra suave para separarlo de la foto.
-       Va acá y no en .remate para que "em" se mida con el tamaño ya ajustado del texto. */
+       Está en el mismo elemento que el tamaño de letra para que "em" acompañe el ajuste. */
     text-shadow:
       .055em 0 #000, -.055em 0 #000, 0 .055em #000, 0 -.055em #000,
       .039em .039em #000, -.039em .039em #000, .039em -.039em #000, -.039em -.039em #000,
       .051em .021em #000, -.051em .021em #000, .051em -.021em #000, -.051em -.021em #000,
       .021em .051em #000, -.021em .051em #000, .021em -.051em #000, -.021em -.051em #000,
-      0 .07em .14em rgba(0,0,0,.5);
-    font-size: max(var(--fit-min), max(
-      min(var(--fit-base), var(--fit-h) / var(--fit-lh), var(--fit-base) * var(--fit-r) * .97),
-      min(var(--fit-base), var(--fit-h) / (2 * var(--fit-lh)), 2 * var(--fit-base) * var(--fit-r) / 1.3),
-      min(var(--fit-base), var(--fit-h) / (3 * var(--fit-lh)), 3 * var(--fit-base) * var(--fit-r) / 1.4)
-    )); }
+      0 .07em .14em rgba(0,0,0,.5); }
   .remate[data-remate=""] { display: none; }
 </style>
 </head>
 <body>
 <div class="pieza" data-marco>
   <div class="logo" role="img" aria-label="Traeme La Carta"></div>
-  <div class="planteo fit" data-planteo="{{planteo}}"><div class="fit-fila"><div class="fit-hueco"><span class="fit-txt">{{planteo}}</span></div><span class="fit-medida" aria-hidden="true">{{planteo}}</span></div></div>
+  <div class="planteo" data-planteo="{{planteo}}"><span class="txt">{{planteo}}</span></div>
   <div class="foto">
     <img src="{{imagen}}" alt="" style="object-position: {{imagen_pos}}">
-    <div class="remate fit" data-remate="{{remate}}"><div class="fit-fila"><div class="fit-hueco"><span class="fit-txt">{{remate}}</span></div><span class="fit-medida" aria-hidden="true">{{remate}}</span></div></div>
+    <div class="remate" data-remate="{{remate}}"><span class="txt">{{remate}}</span></div>
   </div>
 </div>
+<script>
+/* Achica la letra de cada texto hasta que entra completo en su zona. Nunca recorta. */
+(function () {
+  // Prueba tamaños de mayor a menor (de a 1 px) y se queda con el primero que entra.
+  function ajustar(txt, opciones) {
+    if (!txt || txt.offsetParent === null) return;               // oculto (dato vacío)
+    var lh = parseFloat(getComputedStyle(txt).lineHeight) / parseFloat(getComputedStyle(txt).fontSize);
+    for (var s = opciones.max; s >= opciones.min; s--) {
+      txt.style.fontSize = s + 'px';
+      var alto = txt.getBoundingClientRect().height;
+      var lineas = Math.round(alto / (s * lh));
+      var desborda = txt.scrollWidth > txt.clientWidth + 1;      // una palabra más ancha que la zona
+      if (!desborda && alto <= opciones.alto() + .5 && (!opciones.lineas || lineas <= opciones.lineas)) return;
+    }
+    txt.style.fontSize = opciones.min + 'px';                     // al mínimo: entra con más líneas, sin cortar
+  }
+  function correr() {
+    // 1. Planteo: dentro de la franja blanca (primero, porque su alto define el de la foto)
+    ajustar(document.querySelector('.planteo .txt'), { max: 60, min: 16, alto: function () { return 298; } });
+    // 2. Remate: hasta 4 líneas, en la mitad de abajo de la foto, con 40 px como mínimo
+    var foto = document.querySelector('.foto');
+    ajustar(document.querySelector('.remate .txt'), { max: 104, min: 40, lineas: 4,
+      alto: function () { return foto.clientHeight / 2 - 44; } });
+    document.documentElement.setAttribute('data-listo', '');
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr); else correr();
+})();
+</script>
 </body>
 </html>
