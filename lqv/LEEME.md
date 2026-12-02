@@ -23,6 +23,7 @@ sistema/
     portada-reel.html             1080×1920
     portada-facebook.html         1640×624
     youtube.html                  1280×720
+    cierre-reel.html              1080×1920 (placa final de un reel; ajusta los textos con JS)
   herramientas/
     render.js             genera los PNG de un programa (para el servidor)
     generar-deco.js       genera el fondo de neones de un tema (una vez por temporada)
@@ -59,6 +60,9 @@ Las plantillas `posteo`, `portada-reel`, `portada-facebook` y `youtube` usan otr
 `{{titulo}}`, `{{texto}}` (opcional), `{{etiqueta}}` (opcional), `{{imagen}}` e `{{imagen_pos}}`.
 Los opcionales se pasan como `""` y se ocultan solos. El elemento raíz tiene `data-marco`.
 `render.js` todavía no las genera.
+
+`cierre-reel.html` recibe `{{titulo}}` y `{{texto}}` (opcional). Ajusta los textos con JavaScript y al terminar
+marca `<html data-listo>`: esperar ese atributo antes de capturar.
 
 ## Textos largos
 

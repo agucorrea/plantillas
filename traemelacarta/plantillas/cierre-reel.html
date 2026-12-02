@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Traeme La Carta · Cierre de reel</title>
+<!--
+CIERRE DE REEL · 1080×1920
+Placa final de un reel de video: fondo con el color principal de la marca, logo, el título grande (el remate de
+la idea) y el texto más chico debajo.
+Como la placa final del reel de lanzamiento: fondo verde plano #2ECC71, logo vertical blanco pleno (la versión para
+el verde), título en Plus Jakarta Sans y texto en Inter, los dos en tinta oscura, y traemelacarta.online abajo.
+Nunca un precio. Título: de 150 a 52 px. Texto: de 48 a 28 px.
+
+Marcadores: {{titulo}} (el remate, grande), {{texto}} (opcional, más chico).
+- {{titulo}} y {{texto}} aparecen dos veces (texto visible y atributo data-…): reemplazar todas.
+  Los valores van escapados para HTML (& → &amp;, < → &lt;, " → &quot;). Respetan los saltos de línea.
+- Todos los marcadores tienen que recibir un valor. Si el texto llega como "", se oculta sin dejar hueco.
+- El elemento raíz de 1080×1920 tiene data-marco: el servidor recorta por ahí.
+- Zonas libres: nada en los 250 px de arriba ni en los 420 px de abajo (ahí van los botones de Instagram).
+  Todo el contenido va centrado en la zona de y = 250 a y = 1500.
+- Los textos NUNCA se recortan. Un script achica primero el título y, si no alcanza, el texto, hasta que todo entra
+  en la zona. Corre cuando cargan las fuentes (document.fonts.ready) y al terminar marca <html> con data-listo,
+  igual que meme.html. Para capturar, esperar el atributo data-listo. Requiere JavaScript activado.
+Guía de marca: ../marca.md
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=block">
+<style>
+  :root { --verde: #2ecc71; --ink: #0e1f17;
+    --display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; --texto: "Inter", system-ui, sans-serif; }
+  html, body { margin: 0; padding: 0; background: var(--verde); }
+  body { width: 1080px; height: 1920px; overflow: hidden; }
+  .pieza { position: relative; overflow: hidden; width: 1080px; height: 1920px; color: var(--ink); font-family: var(--texto);
+    background:
+      radial-gradient(rgba(14,31,23,.08) 1.6px, transparent 1.8px) 0 0 / 30px 30px,
+      radial-gradient(800px 700px at 50% 45%, #5fe197 0%, transparent 70%),
+      var(--verde); }
+
+  /* Zona libre: de y = 250 a y = 1500 (250 px libres arriba y 420 px abajo para los botones de Instagram) */
+  .zona { position: absolute; top: 250px; bottom: 420px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: center; }
+  .bloque { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .txt { display: block; white-space: pre-line; overflow-wrap: normal; text-wrap: balance; }
+  .titulo[data-titulo=""], .texto[data-texto=""] { display: none; }
+  .bloque { gap: 44px; }
+  .logo { flex: none; height: 380px; aspect-ratio: 606 / 663.35; background: url("../logos/logo-traemelacarta-vertical-blanco-pleno.svg") no-repeat center / contain;
+    filter: drop-shadow(0 18px 30px rgba(14,31,23,.18)); }
+  .titulo .txt { font-family: var(--display); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; color: var(--ink); }
+  .texto .txt { font-weight: 500; line-height: 1.3; color: rgba(14,31,23,.85); }
+  .dominio { font-family: var(--display); font-weight: 800; font-size: 52px; letter-spacing: -.02em; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="pieza" data-marco>
+  <div class="zona">
+    <div class="bloque">
+      <div class="logo" role="img" aria-label="Traeme La Carta"></div>
+      <div class="titulo" data-titulo="{{titulo}}"><span class="txt">{{titulo}}</span></div>
+      <div class="texto" data-texto="{{texto}}"><span class="txt">{{texto}}</span></div>
+      <div class="dominio">traemelacarta.online</div>
+    </div>
+  </div>
+</div>
+<script>
+/* Achica el título (y después el texto, si hace falta) hasta que todo entra en la zona libre. Nunca recorta. */
+(function () {
+  var TITULO = [150, 52], TEXTO = [48, 28];   // [tamaño máximo, tamaño mínimo] en px
+  function entra() {
+    var zona = document.querySelector('.zona'), bloque = document.querySelector('.bloque');
+    if (bloque.getBoundingClientRect().height > zona.clientHeight + .5) return false;
+    var txts = bloque.querySelectorAll('.txt');
+    for (var i = 0; i < txts.length; i++) {
+      var t = txts[i];
+      if (t.offsetParent !== null && t.scrollWidth > t.clientWidth + 1) return false;   // palabra más ancha que la zona
+    }
+    return true;
+  }
+  function correr() {
+    var titulo = document.querySelector('.titulo .txt'), texto = document.querySelector('.texto .txt'), s;
+    texto.style.fontSize = TEXTO[0] + 'px';
+    titulo.style.fontSize = TITULO[0] + 'px';
+    if (!entra()) {
+      for (s = TITULO[0]; s >= TITULO[1]; s--) { titulo.style.fontSize = s + 'px'; if (entra()) break; }
+      if (!entra()) for (s = TEXTO[0]; s >= TEXTO[1]; s--) { texto.style.fontSize = s + 'px'; if (entra()) break; }
+    }
+    document.documentElement.setAttribute('data-listo', '');
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr); else correr();
+})();
+</script>
+</body>
+</html>

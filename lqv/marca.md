@@ -111,6 +111,7 @@ El estilo es neón de estudio nocturno: fondo azul noche con íconos neón (inst
 | Imagen para posteo | 1080 × 1350 | `plantillas/posteo.html` | 64 / 48 px |
 | Portada de reel | 1080 × 1920 | `plantillas/portada-reel.html` | Todo lo importante en la franja central de 1080 × 1440 (de y = 240 a 1680), que es lo que muestra la grilla del perfil |
 | Portada de Facebook | 1640 × 624 | `plantillas/portada-facebook.html` | Todo lo importante en el área central de 1200 × 470. Abajo a la izquierda (foto de perfil) solo va la foto |
+| Cierre de reel | 1080 × 1920 | `plantillas/cierre-reel.html` | Libres 250 px arriba y 420 px abajo (botones de Instagram). Recibe `titulo` y `texto` (opcional); los textos se achican con JS y al terminar marcan `<html data-listo>` |
 | Miniatura de YouTube | 1280 × 720 | `plantillas/youtube.html` | 48 px a los costados, 40 px arriba y abajo. Abajo a la derecha, libre para la duración |
 
 Las cuatro últimas reciben `titulo`, `texto` (opcional), `etiqueta` (opcional, en el chip) e `imagen` + `imagen_pos`. Los opcionales llegan como `""` y se ocultan sin dejar hueco. Llevan `data-marco` en el elemento raíz y el logo compacto de la Super abajo. En la miniatura de YouTube el título está pensado para 5 o 6 palabras y el texto no se muestra.
@@ -134,7 +135,7 @@ Son las plantillas T11 completadas con los datos de `ejemplos/programa-35.json`:
 - https://agucorrea.github.io/plantillas/lqv/ejemplos/t11/portada-carrusel-2.html
 - https://agucorrea.github.io/plantillas/lqv/ejemplos/t11/portada-web-2.html
 - https://agucorrea.github.io/plantillas/lqv/ejemplos/t11/portada-piso.html
-- Vistas previas en PNG de las plantillas nuevas: https://agucorrea.github.io/plantillas/lqv/ejemplos/t11/posteo.png, portada-reel.png, portada-facebook.png y youtube.png (en la misma carpeta)
+- Vistas previas en PNG de las plantillas nuevas: https://agucorrea.github.io/plantillas/lqv/ejemplos/t11/posteo.png, portada-reel.png, portada-facebook.png y youtube.png y cierre-reel.png (en la misma carpeta)
 
 ## Logo de la Super en las piezas
 

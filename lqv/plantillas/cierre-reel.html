@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LQV · Cierre de reel</title>
+<!--
+CIERRE DE REEL · 1080×1920
+Placa final de un reel de video: fondo con el color principal de la marca, logo, el título grande (el remate de
+la idea) y el texto más chico debajo.
+Lo visual sale del tema activo (../temas/activo.css): fondo azul noche con neones, título en la fuente de títulos del
+tema y texto en la de textos. Abajo del texto, el botón de Spotify y el logo compacto de la Super, que va en toda
+pieza de LQV (lqv/marca.md). El logo de la Super se toma de ../../super/logos/.
+Título: de 190 a 56 px. Texto: de 52 a 28 px.
+
+Marcadores: {{titulo}} (el remate, grande), {{texto}} (opcional, más chico).
+- {{titulo}} y {{texto}} aparecen dos veces (texto visible y atributo data-…): reemplazar todas.
+  Los valores van escapados para HTML (& → &amp;, < → &lt;, " → &quot;). Respetan los saltos de línea.
+- Todos los marcadores tienen que recibir un valor. Si el texto llega como "", se oculta sin dejar hueco.
+- El elemento raíz de 1080×1920 tiene data-marco: el servidor recorta por ahí.
+- Zonas libres: nada en los 250 px de arriba ni en los 420 px de abajo (ahí van los botones de Instagram).
+  Todo el contenido va centrado en la zona de y = 250 a y = 1500.
+- Los textos NUNCA se recortan. Un script achica primero el título y, si no alcanza, el texto, hasta que todo entra
+  en la zona. Corre cuando cargan las fuentes (document.fonts.ready) y al terminar marca <html> con data-listo,
+  igual que meme.html. Para capturar, esperar el atributo data-listo. Requiere JavaScript activado.
+Guía de marca: ../marca.md
+-->
+<link rel="stylesheet" href="../temas/activo.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--lqv-bg-edge); }
+  body { width: 1080px; height: 1920px; overflow: hidden; }
+  .lqv-frame { position: relative; overflow: hidden; isolation: isolate; width: 1080px; height: 1920px;
+    background: var(--fondo); color: var(--texto); font-family: var(--fuente-texto); font-weight: var(--peso-texto); }
+  .lqv-frame::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--fondo-halo); }
+  .lqv-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image: var(--fondo-grano); background-size: var(--fondo-grano-tamano); mix-blend-mode: var(--fondo-grano-mezcla); }
+  .lqv-deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--deco-placa) no-repeat center / cover; opacity: .55; }
+  .zona { z-index: 4; }
+
+  /* Zona libre: de y = 250 a y = 1500 (250 px libres arriba y 420 px abajo para los botones de Instagram) */
+  .zona { position: absolute; top: 250px; bottom: 420px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: center; }
+  .bloque { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .txt { display: block; white-space: pre-line; overflow-wrap: normal; text-wrap: balance; }
+  .titulo[data-titulo=""], .texto[data-texto=""] { display: none; }
+  .bloque { gap: 40px; }
+  .lqv-logo { flex: none; width: 440px; aspect-ratio: 534 / 288; background: var(--logo) no-repeat center / contain; filter: var(--logo-brillo); }
+  .titulo .txt { font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); text-transform: var(--mayusculas-titulo);
+    line-height: 1.02; letter-spacing: .01em; color: var(--texto); text-shadow: var(--brillo-titulo); }
+  .texto .txt { font-family: var(--fuente-texto); font-weight: var(--peso-texto); line-height: 1.2; color: var(--texto-descripcion); }
+  .firma { display: flex; align-items: center; justify-content: center; gap: 36px; margin-top: 10px; }
+  .spotify { --s: 44px; display: inline-flex; align-items: center; gap: calc(var(--s) * .32); padding: calc(var(--s) * .22) calc(var(--s) * .5);
+    font-family: var(--fuente-titulo); font-weight: var(--peso-titulo); color: var(--boton-texto);
+    border: var(--boton-borde); border-radius: calc(var(--s) * var(--boton-radio)); background: var(--boton-fondo); box-shadow: var(--boton-sombra); }
+  .spotify-etq { font-size: calc(var(--s) * .52); font-family: var(--fuente-mono); font-weight: var(--peso-mono); text-transform: uppercase; letter-spacing: .2em; opacity: var(--boton-etiqueta-opacidad); }
+  .spotify-ico { display: block; flex: none; width: calc(var(--s) * 1.25); height: calc(var(--s) * 1.25); background: var(--spotify-icono) no-repeat center / contain; filter: var(--spotify-brillo); }
+  .spotify-txt { font-size: calc(var(--s) * 1.1); line-height: 1; letter-spacing: .04em; text-shadow: var(--boton-texto-brillo); text-transform: var(--mayusculas-titulo); }
+  .super-logo { flex: none; width: 160px; aspect-ratio: 179.93 / 108.86; background: url("../../super/logos/logo-super-compacto.svg") no-repeat center / contain; }
+</style>
+</head>
+<body>
+<div class="lqv-frame" data-marco>
+  <div class="lqv-deco"></div>
+  <div class="zona">
+    <div class="bloque">
+      <div class="lqv-logo" role="img" aria-label="Lo Que Viene"></div>
+      <div class="titulo" data-titulo="{{titulo}}"><span class="txt">{{titulo}}</span></div>
+      <div class="texto" data-texto="{{texto}}"><span class="txt">{{texto}}</span></div>
+      <div class="firma"><div class="spotify"><span class="spotify-etq">escuchanos en</span><span class="spotify-ico"></span><span class="spotify-txt">Spotify</span></div><div class="super-logo" role="img" aria-label="Super 107.5"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+/* Achica el título (y después el texto, si hace falta) hasta que todo entra en la zona libre. Nunca recorta. */
+(function () {
+  var TITULO = [190, 56], TEXTO = [52, 28];   // [tamaño máximo, tamaño mínimo] en px
+  function entra() {
+    var zona = document.querySelector('.zona'), bloque = document.querySelector('.bloque');
+    if (bloque.getBoundingClientRect().height > zona.clientHeight + .5) return false;
+    var txts = bloque.querySelectorAll('.txt');
+    for (var i = 0; i < txts.length; i++) {
+      var t = txts[i];
+      if (t.offsetParent !== null && t.scrollWidth > t.clientWidth + 1) return false;   // palabra más ancha que la zona
+    }
+    return true;
+  }
+  function correr() {
+    var titulo = document.querySelector('.titulo .txt'), texto = document.querySelector('.texto .txt'), s;
+    texto.style.fontSize = TEXTO[0] + 'px';
+    titulo.style.fontSize = TITULO[0] + 'px';
+    if (!entra()) {
+      for (s = TITULO[0]; s >= TITULO[1]; s--) { titulo.style.fontSize = s + 'px'; if (entra()) break; }
+      if (!entra()) for (s = TEXTO[0]; s >= TEXTO[1]; s--) { texto.style.fontSize = s + 'px'; if (entra()) break; }
+    }
+    document.documentElement.setAttribute('data-listo', '');
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(correr); else correr();
+})();
+</script>
+</body>
+</html>
