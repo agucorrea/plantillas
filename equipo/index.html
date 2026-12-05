@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Expedientes del equipo</title>
+<style>
+  :root {
+    --bg: #0d0f0c;
+    --panel: #1a1c16;
+    --paper: #e9dfc4;
+    --paper-2: #d8cba7;
+    --ink: #2a2318;
+    --muted: #6e624a;
+    --green: #39d353;
+    --amber: #ffb000;
+    --line: #3a3d30;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--paper);
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1.4;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at top, #1d2219 0%, var(--bg) 70%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 20px 64px; }
+
+  header { border: 2px solid var(--line); background: var(--panel); padding: 20px 24px; margin-bottom: 36px; box-shadow: 6px 6px 0 #000; }
+  .kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--green); }
+  .kicker::before { content: "> "; }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); text-shadow: 3px 3px 0 #000; }
+  .sub { margin: 10px 0 0; color: #a59a7d; font-size: 15px; }
+  .cursor { display: inline-block; width: .6em; height: 1em; background: var(--green); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 0; }
+
+  .ficha {
+    position: relative;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    color: var(--ink);
+    padding: 14px 14px 18px;
+    border: 2px solid #000;
+    box-shadow: 6px 6px 0 #000;
+  }
+  .ficha:nth-child(3n+1) { transform: rotate(-.6deg); }
+  .ficha:nth-child(3n+2) { transform: rotate(.5deg); }
+  .ficha:nth-child(3n)   { transform: rotate(-.2deg); }
+  .ficha::before { /* pestaña de carpeta */
+    content: ""; position: absolute; top: -12px; left: 18px; width: 90px; height: 12px;
+    background: var(--paper); border: 2px solid #000; border-bottom: 0;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; border-bottom: 1px dashed var(--muted); padding-bottom: 6px; }
+  .num { font-weight: bold; font-size: 20px; letter-spacing: .05em; color: var(--ink); }
+  .foto { position: relative; border: 2px solid #000; background: #000; aspect-ratio: 1; overflow: hidden; }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(.95); }
+  .foto::after { /* líneas de monitor */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px);
+  }
+  h2 { margin: 12px 0 4px; font-size: 19px; text-transform: uppercase; letter-spacing: .04em; line-height: 1.2; }
+  .desc { margin: 0; font-size: 14px; color: #4a4030; min-height: 2.8em; }
+
+  .sello {
+    position: absolute; right: 10px; top: 46%;
+    transform: rotate(-12deg);
+    padding: 4px 10px;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 20px; letter-spacing: .12em;
+    border: 3px double currentColor;
+    border-radius: 4px;
+    background: rgba(13,15,12,.78);
+    text-shadow: 0 0 6px currentColor;
+    box-shadow: 0 0 10px rgba(0,0,0,.5);
+  }
+  .activo   { color: var(--green); }
+  .pendiente{ color: var(--amber); }
+
+  footer { margin-top: 48px; text-align: center; font-size: 13px; color: #7c745f; letter-spacing: .2em; text-transform: uppercase; }
+
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Archivo confidencial</p>
+    <h1>Expedientes del equipo</h1>
+    <p class="sub">Fichas de los agentes y su estado de servicio <span class="cursor" aria-hidden="true"></span></p>
+  </header>
+
+  <ul class="grid">
+    <li class="ficha">
+      <div class="top"><span class="num">00</span><span>Expediente</span></div>
+      <div class="foto"><img src="00-agente86.png" alt="Retrato de Maxwell Smart" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Maxwell Smart (Agente 86)</h2>
+      <p class="desc">Coordina al equipo y reparte cada pedido.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">01</span><span>Expediente</span></div>
+      <div class="foto"><img src="01-agente99.png" alt="Retrato de Agente 99" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Agente 99</h2>
+      <p class="desc">Agenda y calendario.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">02</span><span>Expediente</span></div>
+      <div class="foto"><img src="02-monk.png" alt="Retrato de Monk" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello pendiente">PENDIENTE</span>
+      <h2>Monk</h2>
+      <p class="desc">Asistente de reuniones.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">03</span><span>Expediente</span></div>
+      <div class="foto"><img src="03-columbo.png" alt="Retrato de Columbo" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello pendiente">PENDIENTE</span>
+      <h2>Columbo</h2>
+      <p class="desc">Buscador de contactos.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">04</span><span>Expediente</span></div>
+      <div class="foto"><img src="04-mulder.png" alt="Retrato de Fox Mulder" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello pendiente">PENDIENTE</span>
+      <h2>Fox Mulder</h2>
+      <p class="desc">Investigador de mercado y temas.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">05</span><span>Expediente</span></div>
+      <div class="foto"><img src="05-austin.png" alt="Retrato de Austin Powers" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Austin Powers</h2>
+      <p class="desc">Coordinador de contenido.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">05a</span><span>Expediente</span></div>
+      <div class="foto"><img src="05a-minime.png" alt="Retrato de Mini-Me" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Mini-Me</h2>
+      <p class="desc">Contenido de una carta digital para gastronómicos.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">05b</span><span>Expediente</span></div>
+      <div class="foto"><img src="05b-frau.png" alt="Retrato de Frau Farbissina" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Frau Farbissina</h2>
+      <p class="desc">Redes de una radio.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">05c</span><span>Expediente</span></div>
+      <div class="foto"><img src="05c-numerodos.png" alt="Retrato de Número Dos" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Número Dos</h2>
+      <p class="desc">Contenido de un programa de radio.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">05d</span><span>Expediente</span></div>
+      <div class="foto"><img src="05d-randomtask.png" alt="Retrato de Random Task" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Random Task</h2>
+      <p class="desc">Piezas a pedido.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">—</span><span>Expediente</span></div>
+      <div class="foto"><img src="05j-bigglesworth.png" alt="Retrato de Mr. Bigglesworth" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Mr. Bigglesworth</h2>
+      <p class="desc">Plantillas e imágenes.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">—</span><span>Expediente</span></div>
+      <div class="foto"><img src="05p-mustafa.png" alt="Retrato de Mustafa" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Mustafa</h2>
+      <p class="desc">Publicación en redes.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">06</span><span>Expediente</span></div>
+      <div class="foto"><img src="06-sherlock.png" alt="Retrato de Sherlock" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello pendiente">PENDIENTE</span>
+      <h2>Sherlock</h2>
+      <p class="desc">Buscador de archivos.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">07</span><span>Expediente</span></div>
+      <div class="foto"><img src="07-moneypenny.png" alt="Retrato de Moneypenny" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello pendiente">PENDIENTE</span>
+      <h2>Moneypenny</h2>
+      <p class="desc">Finanzas.</p>
+    </li>
+    <li class="ficha">
+      <div class="top"><span class="num">90</span><span>Expediente</span></div>
+      <div class="foto"><img src="90-clouseau.png" alt="Retrato de Inspector Clouseau" loading="lazy" width="1024" height="1024"></div>
+      <span class="sello activo">ACTIVO</span>
+      <h2>Inspector Clouseau</h2>
+      <p class="desc">Alertas de errores.</p>
+    </li>
+  </ul>
+
+  <footer>Fin del archivo</footer>
+</div>
+</body>
+</html>
